@@ -1,0 +1,48 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Полка Мастеров — каталог подарков</title>
+<meta name="claude:search" content="Каталог магазина «Полка Мастеров»: поиск, авторский мерч по фандомам, подарки ручной работы. Голубо-розовый дизайн с ёжиками.">
+<link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#27436b;--pink:#e8508f;--blue:#2f86c9;--card:#fff1e6;color-scheme:light}*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:18px/1.4 'Comic Relief','Comic Sans MS',sans-serif;text-align:center;overflow-x:hidden;background:#e3f4ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' font-size='22' opacity='.45'%3E%3Ctext x='10' y='30' fill='%23e8508f'%3E♥%3C/text%3E%3Ctext x='100' y='60' fill='%23eda000'%3E★%3C/text%3E%3Ctext x='40' y='120' fill='%232f86c9'%3E✿%3C/text%3E%3Ctext x='140' y='150' fill='%238e2bb5'%3E✦%3C/text%3E%3C/svg%3E")}
+main{max-width:560px;margin:auto;padding:14px}a{color:inherit;text-decoration:none}
+.ban{background:linear-gradient(135deg,#8fd0ff,#ffb3d1);border-radius:26px;padding:16px}.ban img{width:min(250px,70%)}
+h1{margin:0;font-size:clamp(34px,11vw,60px);line-height:1.1;text-shadow:-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,2px 2px 0 #fff}
+input{width:100%;margin:16px 0;padding:16px 20px;border:3px solid var(--blue);border-radius:99px;font:inherit;color:var(--ink)}
+.btn{display:block;padding:18px 10px;border-radius:30px;background:var(--pink);color:#fff;font-weight:700;font-size:22px;box-shadow:0 5px 0 var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two .btn{font-size:18px}.two img{height:80px;display:block;margin:auto}.blue{background:var(--blue)}
+h2{color:var(--blue);word-spacing:.2em;margin:28px 0 12px}
+.item{background:var(--card);border-radius:24px;padding:10px;margin:14px 0;font-weight:700}.item img{width:100%;height:28vh;object-fit:contain;background:#fff;border-radius:16px}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.car a{flex:0 0 70%;scroll-snap-align:center}
+.tile{background:var(--card);border:3px dashed var(--pink);border-radius:26px;padding:12px;font-weight:700}.tile img{width:100%;height:120px;object-fit:contain}
+.hog{display:block;height:130px;margin:14px auto}.hog.l{margin-left:0}.hog.r{margin-right:0}
+.back{position:fixed;left:10px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:9;padding:8px 16px;border:2px solid #fff;border-radius:99px;background:#27436b;color:#fff;font:700 16px inherit;font-family:inherit;text-decoration:none;cursor:pointer}.back[hidden]{display:none}input[type=search]{background:var(--blue);color:#fff;caret-color:#fff;border-color:#fff}input::placeholder{color:#e3f4ff}input::-webkit-search-cancel-button{filter:brightness(0) invert(1)}main{padding-top:58px}</style></head><body><button class="back" id="back" hidden>← Назад</button><main>
+<a href="#"><div class="ban"><h1 id="title" aria-label="Полка Мастеров"></h1><img src="h/hero.webp" alt="Ёжик с подарками"></div></a>
+<input id="q" type="search" placeholder="🔍 Что ищем? Например: свеча" aria-label="Поиск по каталогу">
+<a class="btn" href="arenda/index.html">⭐ СТАТЬ АВТОРОМ ⭐</a>
+<div id="view"></div>
+<h2>Наши соцсети</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><a href="https://t.me/PolkaMasterov" target="_blank" rel="noopener" style="display:block;padding:16px 6px;border-radius:99px;background:#2f86c9;color:#fff;font-weight:700;text-decoration:none">Telegram</a><a href="https://vk.ru/polkamstrvekb" target="_blank" rel="noopener" style="display:block;padding:16px 6px;border-radius:99px;background:#e8508f;color:#fff;font-weight:700;text-decoration:none">ВКонтакте</a></div><img class="hog" src="h/4.webp" alt="">
+<p>ТРЦ «Мегаполис», Екатеринбург, 8 Марта, 149, 2 этаж, пом. 232/1<br><a href="tel:+79826456707"><b>+7 (982) 645-67-07</b></a></p>
+<small>ИП Апальков Алексей Александрович<br>ИНН 667473230400 · ОГРНИП 326965800343868</small>
+</main><script src="common.js"></script><script>
+let items=[];let fans=MERCH.map(name=>({name}));const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>s.toLowerCase().replaceAll('ё','е');
+const cs=['#ee3f6c','#e8401f','#eda000','#8e2bb5','#6f9410','#ee6c14'];let k=0;
+$('#title').innerHTML=['ПОЛКА','МАСТЕРОВ'].map(w=>'<span style="display:inline-block">'+[...w].map(l=>`<span style="color:${cs[k++%6]}">${l}</span>`).join('')+'</span>').join(' ');
+const hog=(n,c='')=>`<img class="hog ${c}" src="h/${n}.webp" alt="">`;
+const feed=list=>list.length?list.map((x,i)=>`<div class="item"><img loading="lazy" src="${esc(x.img)}" alt="${esc(x.name)}">${esc(x.name)}</div>`+(i%4==3?hog((i*7)%30,i%8==3?'l':'r'):'')).join(''):hog(14)+'<p>Пока пусто. Ёжик уже несёт новинки!</p>';
+const tiles=(subs,t,start)=>subs.map((s,i)=>{const f=(t=='merch'&&fans.find(x=>x.name==s&&x.img))||items.find(x=>x.type==t&&x.sub==s);return`<a class="tile" href="#c/${t}/${encodeURIComponent(s)}"><img src="${esc(f?f.img:'h/'+(start+i)%30+'.webp')}" alt="">${esc(s)}</a>`}).join('');
+const subs=(base,t)=>[...new Set([...base,...items.filter(x=>x.type==t).map(x=>x.sub)])];
+function render(){
+ const q=norm($('#q').value.trim()),[r,t,s]=location.hash.slice(1).split('/');let h;
+ if(q){const w=q.split(/\s+/);h='<h2>Нашлось</h2>'+feed(items.filter(x=>w.every(p=>norm(x.name+' '+x.sub+' '+(x.type=='hand'?'ручная работа':'мерч')).includes(p))))}
+ else if(r=='merch')h='<h2>Выбери фандом</h2><div class="car">'+tiles(fans.map(f=>f.name),'merch',12)+'</div>'+hog(9)+'<p>Листай вбок →</p>';
+ else if(r=='hand')h='<h2>Подарки ручной работы</h2><div class="two">'+tiles(subs(HAND,'hand'),'hand',0)+'</div>';
+ else if(r=='c'){const n=decodeURIComponent(s);h=`<h2>${esc(n)}</h2>`+feed(items.filter(x=>x.type==t&&x.sub==n))}
+ else h=`<h2>КАТАЛОГ ТОВАРОВ</h2><div class="two"><a class="btn blue" href="#merch"><img src="h/3.webp" alt="">Авторский мерч</a><a class="btn" href="#hand"><img src="h/1.webp" alt="">Ручная работа</a></div>${hog(26)}<h2>НОВЫЕ ТОВАРЫ В НАШЕМ МАГАЗИНЕ</h2>`+feed(items);
+ $('#view').innerHTML=h;$('#back').hidden=!q&&!location.hash.slice(1)}
+let moved=0;addEventListener('hashchange',()=>moved++);$('#back').onclick=()=>{if($('#q').value){$('#q').value='';render()}else if(moved)history.back();else location.hash=''};$('#q').oninput=render;onhashchange=()=>{$('#q').value='';render()};render();
+fetch('fandoms.json?'+Date.now()).then(r=>r.json()).then(d=>{fans=d;render()}).catch(()=>{});
+fetch('catalog.json?'+Date.now()).then(r=>r.json()).then(d=>{items=d.sort((a,b)=>b.id-a.id);render()}).catch(()=>{});
+</script></body></html>

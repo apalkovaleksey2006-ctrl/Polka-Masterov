@@ -1,0 +1,23 @@
+[
+ {
+  "id": 3,
+  "name": "Пример: кукла ручной работы",
+  "type": "hand",
+  "sub": "Куклы",
+  "img": "h/6.webp"
+ },
+ {
+  "id": 2,
+  "name": "Пример: свеча",
+  "type": "hand",
+  "sub": "Свечи",
+  "img": "h/9.webp"
+ },
+ {
+  "id": 1,
+  "name": "Пример: стикеры Genshin",
+  "type": "merch",
+  "sub": "Genshin Impact",
+  "img": "h/22.webp"
+ }
+]
